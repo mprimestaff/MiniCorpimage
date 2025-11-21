@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniCorp - Hub</title>
+    <meta name="google-adsense-account" content="ca-pub-6953131955820998">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6953131955820998"
+     crossorigin="anonymous"></script>
+     <meta property="og:image" content="https://github.com/mprimestaff/minicorp.xyz/blob/main/favicon.png?raw=true">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+       <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --bg: #0f172a;
+            --bg-light: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #1e1b4b 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            filter: blur(60px);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bg-circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-circle:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: -150px;
+            right: -150px;
+            animation-delay: 5s;
+        }
+
+        .bg-circle:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.1); }
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .logo-svg {
+            width: 60px;
+            height: 60px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .link-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+            animation-fill-mode: both;
+            text-decoration: none;
+            display: block;
+        }
+
+        .link-card:nth-child(1) { animation-delay: 0.1s; }
+        .link-card:nth-child(2) { animation-delay: 0.2s; }
+        .link-card:nth-child(3) { animation-delay: 0.3s; }
+        .link-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .link-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .link-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .link-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .link-card:hover .link-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .link-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .link-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .link-url {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-family: 'Courier New', monospace;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .link-url::after {
+            content: '→';
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .link-card:hover .link-url::after {
+            transform: translateX(5px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            animation: fadeIn 1s ease 0.5s;
+            animation-fill-mode: both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .links-grid {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg class="logo-svg" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#37d5fc" d="M198.4,108.17c-1.15.04-8.35,1.18-8.73.97-.66-.38-4.93-12.13-5.87-14.05-9.74-20.01-29.31-37.23-52.27-38.69-40.49-2.59-77.06,24.82-78.68,65.35-.27,6.65.75,13.26.85,19.88-19.58,6.81-63.54,36.58-24.73,52.39,36.25,14.76,109.35-1.95,145.42-15.98,17.57-6.85,58.54-27.22,66.41-44.59,10.42-22.95-29.56-25.72-42.41-25.28ZM95.33,68c38.4-16.94,69.93-1.85,86.28,35.08.64,1.46,1.76,3.17,2.42,4.83,1.44,3.63,2.66,7.75,3.49,11.55.42,1.92.78,3.69,1.07,5.65.32,2.1,1.83,4.42.27,6.77-3.22,4.94-26.59,15.55-32.92,17.96-18.57,7.08-72.6,20.21-90.37,12.68-3.69-1.57-2.87-2.81-3.84-5.96-.7-2.24-.9-3.04-1.34-5.37-.78-4.06-1.45-8.26-1.88-12.37-.2-1.79-.42-3.21-.54-5.1-1.92-29.72,9.68-53.51,37.36-65.72ZM236.06,132c-4.59,9.99-30.16,25.73-40.14,30.94-39.66,20.72-112.05,38.4-155.69,29.24-35.43-7.44-21.07-25.56.73-38.79,1.61-.98,12.62-6.98,13.66-7.04.01,0,.03.01.04.03.01,0,.04.03.05.07.07.11.15.32.23.63.05.15.09.32.15.51.01.08.04.17.07.3.05.2.11.42.15.64.12.55.26,1.18.39,1.84.03.16.07.32.09.48.15.74.28,1.48.4,2.14.04.23.08.44.12.64.01.11.04.2.05.3.04.19.07.35.09.51.05.3.09.52.12.63,1.56,6.73.67,9.93,8.8,12.49,21.22,6.7,71.42-5.16,92.58-13.28,7.01-2.7,34.46-15.14,36.3-22.03,1.18-4.42-2.5-13.73-3.24-18.43,8.97-1.21,18.23-1.25,27.2.36,8.84,1.57,23.23,6.11,17.85,17.81Z"/>
+                    <path fill="#e254fb" d="M188.59,125.12c-14.4,10.42-30.93,17.7-47.91,22.93-18.28,5.61-37.05,9.13-56.11,9.86-2.95-.03-5.92.05-8.88,0-4.7-.07-9.36-.36-13.97-1.34-.7-2.24-.9-3.04-1.34-5.37,2.39.68,4.93,1.1,7.4,1.34,33.16,3.26,85.44-9.52,113.61-28.58,2.08-1.41,3.91-3.25,6.12-4.49.42,1.92.78,3.69,1.07,5.65Z"/>
+                    <path fill="#e254fb" d="M184.03,107.92c-19.58,12.34-42.53,20.23-64.99,25.72-19.5,4.77-40.51,8.57-60.53,5.18-.2-1.79-.42-3.21-.54-5.1,1.68.27,4.14.93,5.76,1.03,24.73,1.67,54.16-4.97,77.65-12.88,13.98-4.7,28.03-10.42,40.22-18.79.64,1.46,1.76,3.17,2.42,4.83Z"/>
+                    <path fill="#37d5fc" d="M84.58,157.91c-2.94.12-5.94.7-8.88,0,2.95.05,5.92-.03,8.88,0Z"/>
+                </svg>
+                MiniCorp
+            </div>
+            <div class="subtitle">Bienvenue sur le hub officiel regroupant l'ensemble de nos services affiliés à notre serveur Discord.</div>
+        </div>
+
+        <div class="links-grid">
+            <a href="https://project.minicorp.xyz" class="link-card">
+                <div class="link-icon">🚀</div>
+                <div class="link-title">Projets</div>
+                <div class="link-description">
+                    Explorez nos initiatives en cours ainsi que nos tests ratés.
+                </div>
+                <div class="link-url">project.minicorp.xyz</div>
+            </a>
+
+            <a href="https://catch-the-stars.minicorp.xyz" class="link-card">
+                <div class="link-icon">⭐</div>
+                <div class="link-title">Catch The Stars</div>
+                <div class="link-description">
+                    Plongez dans notre jeu interactif et tentez d'attraper un maximum d'étoiles !
+                </div>
+                <div class="link-url">catch-the-stars.minicorp.xyz</div>
+            </a>
+
+            <a href="https://panel.minicorp.xyz" class="link-card">
+                <div class="link-icon">🖥️</div>
+                <div class="link-title">Gestion Serveur</div>
+                <div class="link-description">
+                    Accédez à notre panneau de gestion dédié au serveur privé du Discord.
+                </div>
+                <div class="link-url">panel.minicorp.xyz</div>
+            </a>
+
+            <a href="https://discord.gg/yGR3RfyK8G" class="link-card">
+                <div class="link-icon">💬</div>
+                <div class="link-title">Discord</div>
+                <div class="link-description">
+                    Rejoignez notre communauté et venez échanger avec nous.
+                </div>
+                <div class="link-url">discord.gg/E3VNHekTaj</div>
+            </a>
+        </div>
+
+
+    </div>
+</body>
+</html>
